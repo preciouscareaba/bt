@@ -187,6 +187,7 @@
   .ptitle b{color:var(--ink);font-size:15px}
   .bonus2{background:linear-gradient(135deg,#1e0b46,#3b0f7a);color:#fff;border:0}
   .bonus2 .ptitle{color:rgba(255,255,255,.65)}
+  .brk{background:#fff7e6;border:1.5px solid #fcd34d;color:#7a4b00;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.4;margin:0 0 10px}.brk b{color:#5c3700}
   .mu2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.mu2>div{background:rgba(255,255,255,.1);border-radius:12px;padding:10px 12px}.mu2 b{display:block;font-size:20px;color:#fff}.mu2 span{font-size:12px;color:rgba(255,255,255,.75)}.bonus2 .ptitle b{color:#fff}
   .amt{font-size:30px;font-weight:800;letter-spacing:-.03em;margin-top:6px}
   .amt small{font-size:13px;font-weight:600;opacity:.7;margin-left:6px;letter-spacing:0}
@@ -628,6 +629,15 @@ function addOffer(d, st, en) { const i = F.offers.findIndex(o => o.date === d &&
 /* Build 2.6: one row per day — flip it on, slide when you're free. Up to 5 days. */
 const SL0 = 7 * 60, SL1 = 21 * 60;
 function famDay(code, k) { const A = (S.home.avail || {})[code]; return A && A.days ? A.days[k] : null; }   // [[start,end] minutes] or null = unknown
+function schoolBreakNote(base, nDays, A) {   // Build 3.9: say WHY daytime days have stars (holiday / school break)
+  if (!A || !A.school) return '';
+  const last = addDays(base, nDays), md = k => { const p = k.split('-').map(Number); return p[1] + '/' + p[2]; };
+  const hits = (S.home.noSchool || []).filter(r => r.to > base && r.from <= last && weekdayIn(r.from < base ? addDays(base, 1) : r.from, r.to > last ? last : r.to));
+  if (!hits.length) return '';
+  return '<div class="brk">🎄 ' + hits.map(r => '<b>' + esc(r.note) + '</b>: no school ' + (r.from === r.to ? md(r.from) : md(r.from) + '–' + md(r.to))).join(' · ') +
+    '<br>Kids are home, so <b>daytime works on those days</b> (that’s why they have ⭐).</div>';
+}
+function weekdayIn(a, b) { for (let k = a, n = 0; k <= b && n < 40; k = addDays(k, 1), n++) { const p = k.split('-').map(Number), d = new Date(p[0], p[1] - 1, p[2]).getDay(); if (d % 6) return true; } return false; }
 function winPicker(nDays, code) {
   const base = S.home.today || todayKey(); F.offers = F.offers || []; F.wcode = code;
   const A = (S.home.avail || {})[code];
@@ -650,7 +660,8 @@ function winPicker(nDays, code) {
     rows += '</div>';
   }
   const note = '<div class="legend">⭐ = best days for this family &nbsp;·&nbsp; <b class="okk">green</b> = best times</div>';
-  return note + '<div class="step">Turn on the days you can do, then slide to when you’re free (' + F.offers.length + ' of 5)</div><div class="days">' + rows + '</div>' +
+  const brk = schoolBreakNote(base, nDays, A);
+  return brk + note + '<div class="step">Turn on the days you can do, then slide to when you’re free (' + F.offers.length + ' of 5)</div><div class="days">' + rows + '</div>' +
     '<div class="tip">The family gets easy choices and just replies with a number. More hours = closer to your $250.</div>';
 }
 function togWin(k) {
