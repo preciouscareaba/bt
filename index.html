@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2e1065">
+<title>BT Portal — Precious Care ABA</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="BT Portal"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+  :root{--brand:#6d28d9;--brand2:#a855f7;--deep:#3b0764;--soft:#f3e8ff;--ink:#1e1033;--muted:#6f6585;--line:#e9e2f6;--bg:#f5f1fc;--card:#fff;
+    --red:#d92d20;--redbg:#fef1f0;--green:#079455;--greenbg:#ecfdf3;--amber:#b54708;--amberbg:#fffaeb;--r:16px}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  button{font:inherit;cursor:pointer;border:0}
+  .app{max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:96px}
+  /* header */
+  .top{background:linear-gradient(135deg,var(--deep) 0%,var(--brand) 55%,var(--brand2) 100%);color:#fff;padding:22px 20px 70px;border-radius:0 0 28px 28px}
+  .brandrow{display:flex;align-items:center;justify-content:space-between}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px;font-size:15px}
+  .mark{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:18px}
+  .avatar{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-weight:800}
+  .hello{margin-top:22px;font-size:26px;font-weight:800;line-height:1.2}
+  .sub{opacity:.85;font-size:14.5px;margin-top:4px}
+  /* hero card */
+  .hero{margin:-52px 16px 0;background:var(--card);border-radius:20px;box-shadow:0 10px 30px rgba(16,40,80,.12);padding:18px}
+  .hero .lbl{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--brand);text-transform:uppercase}
+  .hero .when{font-size:22px;font-weight:800;margin-top:4px}
+  .hero .who{color:var(--muted);margin-top:2px}
+  .alert{margin-top:12px;background:#fef2f2;border:1.5px solid #fecaca;border-radius:14px;padding:12px 14px;color:#7f1d1d}
+  .alert .at{font-weight:800;font-size:15px}.alert .as{font-size:13px;margin-top:2px}
+  .alert .al{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.alert .al span{background:#fff;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:700}
+  .af{font-size:11.5px;opacity:.75;margin-top:6px}
+  .mcard{margin-top:12px;background:var(--soft);border-radius:14px;padding:12px 14px}
+  .mrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mst b{display:block;font-size:22px;color:var(--deep)}.mst span{font-size:12px;color:var(--muted);line-height:1.3;display:block}
+  .botm{margin-top:10px;background:#fff;border-radius:12px;padding:10px 12px}.botm .bh{font-size:13px;font-weight:700;color:var(--deep);margin-bottom:4px}.botm .bh b{color:#15803d}
+  .ck{display:flex;align-items:center;gap:8px;font-size:13.5px;padding:3px 0;color:var(--muted)}.ck i{font-style:normal;width:20px;height:20px;border-radius:999px;background:#fee2e2;color:#b91c1c;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+  .ck.ok{color:var(--ink)}.ck.ok i{background:#dcfce7;color:#15803d}
+  .bonus{margin-top:12px;background:linear-gradient(135deg,#fef3c7,#fde68a);border-radius:14px;padding:12px 14px;color:#713f12}
+  .bonus .bt{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:700}.bonus .bt b{font-size:18px;color:#3f2a05;white-space:nowrap;margin-left:8px}
+  .bonus .bar{height:10px;background:rgba(255,255,255,.7);border-radius:6px;margin:8px 0 6px;overflow:hidden}.bonus .bar i{display:block;height:100%;background:linear-gradient(90deg,#16a34a,#22c55e);border-radius:6px}
+  .bonus .bs{font-size:13.5px}.bonus .bf{font-size:11.5px;opacity:.8;margin-top:3px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .stat{background:var(--bg);border-radius:12px;padding:10px 12px}
+  .stat b{display:block;font-size:20px}.stat span{font-size:12.5px;color:var(--muted)}
+  /* lists */
+  .section{padding:22px 16px 0}
+  .h2{font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin:0 4px 10px}
+  .day{margin-bottom:18px}
+  .card{background:var(--card);border-radius:var(--r);border:1px solid var(--line);padding:14px 16px;display:flex;align-items:center;gap:14px;margin-bottom:10px;width:100%;text-align:left;color:inherit}
+  .card:active{transform:scale(.99)}
+  .time{min-width:86px}
+  .time b{display:block;font-size:17px}.time span{font-size:12.5px;color:var(--muted)}
+  .mid{flex:1;min-width:0}
+  .code{font-weight:800;font-size:17px;letter-spacing:.5px}
+  .meta{font-size:13px;color:var(--muted)}
+  .chev{color:#a9b4c2;font-size:22px}
+  .chip{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;margin-top:4px}
+  .chip.red{background:var(--redbg);color:var(--red)}.chip.green{background:var(--greenbg);color:var(--green)}
+  .chip.amber{background:var(--amberbg);color:var(--amber)}.chip.blue{background:var(--soft);color:var(--brand)}.chip.gray{background:#eef1f5;color:var(--muted)}
+  .card{border-left:5px solid var(--brand2);box-shadow:0 2px 10px rgba(76,29,149,.06)}
+  .card.mk{border-left-color:#10b981}
+  .card.off{opacity:.55;border-left-color:#cbbfe0}
+  .wk{display:flex;align-items:center;gap:10px;margin:6px 4px 14px;font-weight:800;font-size:18px;color:var(--deep)}
+  .wk span{font-size:12px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand2));padding:3px 10px;border-radius:999px}
+  .h2{color:var(--brand)!important}
+  .offer-day{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+  .offer-day .d{width:78px;font-weight:800;font-size:14.5px}
+  .offer-day .d small{display:block;color:var(--muted);font-weight:600;font-size:12px}
+  .slot{flex:1;padding:10px 4px;border-radius:10px;background:var(--bg);font-weight:700;font-size:13px;color:var(--ink);border:2px solid transparent;line-height:1.15}
+  .slot small{display:block;font-weight:600;color:var(--muted);font-size:11px}
+  .step{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--brand);margin:14px 0 6px}
+  .dscroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+  .dchip{flex:0 0 auto;min-width:58px;padding:8px 6px;border-radius:12px;background:var(--bg);border:2px solid transparent;font-size:12px;font-weight:700;color:var(--muted);position:relative}
+  .dchip b{display:block;font-size:15px;color:var(--ink)}.dchip.on{border-color:var(--brand);background:var(--soft);color:var(--brand)}
+  .dchip i{position:absolute;top:-6px;right:-4px;background:var(--brand);color:#fff;font-style:normal;font-size:11px;border-radius:999px;padding:1px 6px}
+  .tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-height:220px;overflow-y:auto}
+  .tchip{padding:10px 2px;border-radius:10px;background:var(--bg);border:2px solid transparent;font-weight:700;font-size:13px;color:var(--ink)}
+  .tchip.on{background:var(--brand);color:#fff}
+  .olist{display:flex;flex-direction:column;gap:6px}
+  .oitem{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:12px;padding:10px 12px;font-weight:700}
+  .oitem .n{background:var(--brand);color:#fff;border-radius:999px;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:13px}
+  .oitem .t{flex:1}.oitem button{background:none;border:none;color:var(--muted);font-size:16px}
+  .split{width:100%;margin:4px 0 2px;padding:10px;border-radius:12px;border:2px dashed var(--brand2);background:#fff;color:var(--brand);font-weight:700}
+  .split.on{border-style:solid;background:var(--soft)}
+  .mulen{background:var(--deep);color:#fff;border-radius:12px;padding:10px 14px;font-size:15px;margin:4px 0 8px}
+  .nomu{margin-top:8px;color:var(--muted)}
+  .slot.on{background:var(--soft);border-color:var(--brand);color:var(--brand)}
+  .warn{background:#fff7ed;color:#9a3412;border-radius:14px;padding:12px 14px;font-size:14px;margin:4px 0 12px;font-weight:600}
+  .count{font-size:13px;color:var(--muted);margin-top:8px;text-align:center}
+  .empty{background:var(--card);border:1px dashed #cfd8e3;border-radius:var(--r);padding:26px;text-align:center;color:var(--muted)}
+  .updated{text-align:center;font-size:12.5px;color:var(--muted);padding:6px 0 0}
+  /* bottom nav */
+  .nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+  .nav .in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
+  .nav button{background:none;color:var(--muted);font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px}
+  .nav button .ic{font-size:21px;line-height:1}
+  .nav button.on{color:var(--brand)}
+  /* sheet */
+  .veil{position:fixed;inset:0;background:rgba(10,20,40,.45);opacity:0;pointer-events:none;transition:.2s}
+  .veil.show{opacity:1;pointer-events:auto}
+  .sheet{position:fixed;left:0;right:0;bottom:0;max-width:520px;margin:0 auto;background:#fff;border-radius:24px 24px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));
+    transform:translateY(105%);transition:transform .25s ease;max-height:88vh;overflow:auto}
+  .sheet.show{transform:none}
+  .grab{width:44px;height:5px;border-radius:9px;background:#d7dee8;margin:4px auto 14px}
+  .sh-title{font-size:21px;font-weight:800}
+  .sh-sub{color:var(--muted);margin:2px 0 16px}
+  .big{display:flex;align-items:center;gap:14px;width:100%;padding:16px;border-radius:14px;background:var(--bg);margin-bottom:10px;text-align:left;font-weight:700;font-size:16.5px;color:var(--ink)}
+  .big .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:21px;background:#fff}
+  .big small{display:block;font-weight:500;color:var(--muted);font-size:13.5px}
+  .big.red .ic{background:var(--redbg)}.big.blue .ic{background:var(--soft)}.big.amber .ic{background:var(--amberbg)}.big.gray .ic{background:#f1f5f9}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .pill{padding:11px 14px;border-radius:999px;background:var(--bg);border:2px solid transparent;font-weight:600;font-size:15px;color:var(--ink)}
+  .pill.on{border-color:var(--brand);background:var(--soft);color:var(--brand)}
+  label.l{display:block;font-size:13px;font-weight:800;color:var(--muted);margin:6px 0 6px;letter-spacing:.03em;text-transform:uppercase}
+  textarea,input,select{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);outline:none}
+  textarea:focus,input:focus,select:focus{border-color:var(--brand)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btn{display:block;width:100%;padding:16px;border-radius:14px;background:var(--brand);color:#fff;font-weight:800;font-size:17px;margin-top:16px}
+  .btn.red{background:var(--red)}.btn.ghost{background:none;color:var(--muted);font-weight:700;margin-top:6px}
+  .btn:disabled{opacity:.5}
+  .back{background:none;color:var(--brand);font-weight:700;padding:0;margin-bottom:10px}
+  .done{text-align:center;padding:14px 4px 4px}
+  .done .ok{width:74px;height:74px;border-radius:50%;background:var(--greenbg);color:var(--green);display:grid;place-items:center;font-size:38px;margin:4px auto 12px}
+  .list{background:var(--bg);border-radius:12px;padding:10px 14px;text-align:left;margin-top:14px;font-size:14.5px}
+  .list div{padding:4px 0}
+  .err{background:var(--redbg);color:var(--red);border-radius:12px;padding:11px 14px;font-weight:600;font-size:14.5px;margin-top:12px}
+  /* login */
+  .login{min-height:100vh;display:flex;flex-direction:column;background:linear-gradient(160deg,var(--deep),var(--brand) 60%,var(--brand2));color:#fff;padding:40px 22px}
+  .login .box{background:#fff;color:var(--ink);border-radius:22px;padding:24px 20px;margin-top:auto;margin-bottom:auto;box-shadow:0 20px 50px rgba(0,0,0,.18)}
+  .login h1{font-size:25px;margin:0 0 4px}
+  .login p{color:var(--muted);margin:0 0 18px}
+  .codein{letter-spacing:12px;text-align:center;font-size:28px;font-weight:800}
+  .link{background:none;color:var(--brand);font-weight:700;padding:10px 0 0;display:block;margin:0 auto}
+  .spin{display:inline-block;width:18px;height:18px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:s .7s linear infinite;vertical-align:-3px}
+  .loading{display:grid;place-items:center;min-height:60vh;color:var(--muted)}
+  .loading .spin{border-color:#d7dee8;border-top-color:var(--brand);width:30px;height:30px}
+  @keyframes s{to{transform:rotate(360deg)}}
+  .req{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:10px}
+  .req .t{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+  .req .k{font-weight:800}
+  .note{font-size:14px;color:#344054;margin-top:6px}
+  .profile{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+  .tip{background:var(--soft);color:#4c1d95;border-radius:14px;padding:12px 14px;font-size:14px;margin-bottom:12px}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .quick button{background:var(--soft);color:var(--brand);font-weight:800;font-size:14.5px;padding:12px 8px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:6px}
+  details.earlier{margin-bottom:14px}details.earlier summary{cursor:pointer;color:var(--muted);font-weight:700;font-size:14px;padding:6px 4px;list-style:none}
+  details.earlier summary::before{content:'▸ '}details.earlier[open] summary::before{content:'▾ '}
+  input[type=date]{min-height:50px}
+
+  /* ===== Build 1.8 design system ===== */
+  :root{--brand:#5b21b6;--brand2:#8b5cf6;--deep:#2e1065;--soft:#f1ebfd;--ink:#16112a;--muted:#77708a;--line:#ebe6f5;--bg:#f7f5fb;--gold:#f5b73b;--r:18px}
+  html,body{font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+  .top{background:radial-gradient(120% 140% at 100% 0%,#7c3aed 0%,#4c1d95 45%,#2e1065 100%);padding:calc(18px + env(safe-area-inset-top)) 20px 28px;border-radius:0 0 30px 30px}
+  .hdr{display:flex;align-items:center;gap:12px}
+  .hdr .av{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);display:grid;place-items:center;font-weight:800;font-size:15px}
+  .hdr .gt{flex:1}.hdr .gt small{display:block;opacity:.7;font-size:13px;font-weight:500}.hdr .gt b{font-size:20px;font-weight:800;letter-spacing:-.02em}
+  .hdr .br{font-size:11px;font-weight:700;opacity:.75;text-align:right;line-height:1.2;max-width:110px}
+  .wstrip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:20px}
+  .wd{background:rgba(255,255,255,.08);border-radius:14px;padding:8px 0 9px;text-align:center;color:#fff;border:1px solid transparent}
+  .wd small{display:block;font-size:10.5px;font-weight:600;opacity:.65;text-transform:uppercase;letter-spacing:.04em}
+  .wd b{display:block;font-size:16px;font-weight:700;margin-top:1px}
+  .wd i{display:block;height:5px;margin:5px auto 0;font-style:normal}
+  .wd i span{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--gold);margin:0 1px}
+  .wd.today{background:#fff;color:var(--deep)}.wd.today small{opacity:.6}
+  .wd.off{opacity:.45}
+  .four{width:100%;margin-top:14px;padding:11px;border-radius:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px}.four svg{width:17px;height:17px}
+  .wk4{background:var(--card,#fff);border-radius:16px;padding:12px;margin-bottom:12px;box-shadow:0 1px 3px rgba(20,10,40,.06)}.wk4 h4{margin:0 0 8px;display:flex;justify-content:space-between;font-size:14px}.wk4 h4 span{color:var(--muted,#77708a);font-weight:600}.wk4 .g7{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.wk4 .c{border-radius:10px;padding:6px 0;text-align:center;background:var(--bg,#f6f4fa);font-size:11px;color:var(--muted,#77708a)}.wk4 .c b{display:block;font-size:15px;color:var(--ink,#16112a)}.wk4 .c.on{background:var(--soft,#efe9fb);color:var(--brand,#6d28d9)}.wk4 .c.on b{color:var(--brand,#6d28d9)}.wk4 .c.t{outline:2px solid var(--brand,#6d28d9)}.wk4 .c i{display:block;font-style:normal;font-weight:700;font-size:10.5px;margin-top:1px}
+  .wlbl{display:flex;justify-content:space-between;margin:16px 2px 6px;font-size:12px;font-weight:600;color:rgba(255,255,255,.75)}.wlbl b{color:#fff}
+  .wstrip{margin-top:0!important}.wstrip.nx .wd{padding:6px 0 7px}
+  .policy{margin-top:10px;padding:10px 12px;border-radius:14px;background:#fff7e6;color:#7a4a00;font-size:12.5px;line-height:1.45}
+  .policy b{color:#5c3700}
+  .lateban{border-radius:14px;padding:12px 14px;margin:0 0 12px;font-size:13.5px;line-height:1.45}
+  .lateban.red{background:#fef3f2;color:#912018}.lateban.amber{background:#fffaeb;color:#93370d}
+  .wsum{display:flex;justify-content:space-between;margin-top:14px;font-size:13px;font-weight:600;color:rgba(255,255,255,.85)}
+  .wsum b{color:#fff;font-weight:800}
+  .home{padding:18px 16px 0}
+  .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .act{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 14px;text-align:left;color:var(--ink);box-shadow:0 1px 2px rgba(22,17,42,.04)}
+  .act .ai{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--soft);color:var(--brand);margin-bottom:12px}
+  .act b{display:block;font-size:15px;font-weight:700;line-height:1.25}.act small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+  .act:active,.row:active,.wd:active{transform:scale(.98)}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px;margin-top:12px;box-shadow:0 1px 2px rgba(22,17,42,.04)}
+  .ptitle{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:700;color:var(--muted)}
+  .ptitle b{color:var(--ink);font-size:15px}
+  .bonus2{background:linear-gradient(135deg,#1e0b46,#3b0f7a);color:#fff;border:0}
+  .bonus2 .ptitle{color:rgba(255,255,255,.65)}
+  .mu2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.mu2>div{background:rgba(255,255,255,.1);border-radius:12px;padding:10px 12px}.mu2 b{display:block;font-size:20px;color:#fff}.mu2 span{font-size:12px;color:rgba(255,255,255,.75)}.bonus2 .ptitle b{color:#fff}
+  .amt{font-size:30px;font-weight:800;letter-spacing:-.03em;margin-top:6px}
+  .amt small{font-size:13px;font-weight:600;opacity:.7;margin-left:6px;letter-spacing:0}
+  .pbar{height:8px;border-radius:99px;background:rgba(255,255,255,.14);margin:12px 0 8px;overflow:hidden}.pbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#f5b73b,#fcd34d)}
+  .pnote{font-size:12.5px;opacity:.8}
+  .kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  .kv div{background:var(--bg);border-radius:14px;padding:10px 12px}.kv b{display:block;font-size:20px;font-weight:800}.kv span{font-size:12px;color:var(--muted)}
+  .prize{display:inline-flex;align-items:center;gap:4px;background:#fff7e6;color:#a15c00;font-weight:800;font-size:12px;padding:4px 10px;border-radius:99px}
+  .ck2{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:14px;font-weight:600;color:var(--muted);border-top:1px solid var(--line)}
+  .ck2:first-of-type{border-top:0}
+  .ck2 i{width:22px;height:22px;border-radius:8px;display:grid;place-items:center;background:#fee4e2;color:#b42318;font-style:normal;font-size:12px;font-weight:800}
+  .ck2.ok{color:var(--ink)}.ck2.ok i{background:#dcfae6;color:#067647}
+  .foot{font-size:11.5px;color:var(--muted);margin-top:8px}
+  .bigbonus{font-size:46px;font-weight:900;letter-spacing:-.04em;line-height:1;margin-top:10px;background:linear-gradient(90deg,#fcd34d,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .bigbonus small{display:block;font-size:14px;font-weight:700;letter-spacing:0;color:#fff;-webkit-text-fill-color:#fff;opacity:.85;margin-top:6px;line-height:1.3}
+  .earned{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.14);font-size:13px;font-weight:700;opacity:.9}.earned b{font-size:18px;color:#fcd34d}
+  .botm-h{display:flex;align-items:center;gap:12px;margin:2px 0 10px}.botm-h .tro{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#fde68a,#f59e0b);display:grid;place-items:center;font-size:28px;flex:0 0 auto}
+  .botm-h b{display:block;font-size:30px;font-weight:900;letter-spacing:-.03em;color:#a15c00;line-height:1.05}.botm-h span{font-size:13px;font-weight:700;color:var(--muted)}
+  .alarm{background:linear-gradient(135deg,#b42318,#d92d20);color:#fff;border-radius:22px;padding:16px 18px;margin-top:12px;box-shadow:0 8px 24px rgba(217,45,32,.25)}
+  .alarm .t{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:900;letter-spacing:-.02em;line-height:1.15}.alarm .t i{font-style:normal;font-size:26px}
+  .alarm .m{font-size:15px;font-weight:700;margin-top:6px}.alarm .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.alarm .tags span{background:rgba(255,255,255,.2);border-radius:99px;padding:4px 11px;font-size:12.5px;font-weight:800}
+  .alarm .f{font-size:12px;opacity:.85;margin-top:8px}
+  .dchip.wk{border-color:#fcd34d}.dscroll .dchip{display:block!important;text-align:center}.dscroll .dchip b{display:block!important}.dchip .wkt{display:block;font-size:9.5px;font-weight:800;color:#a15c00;margin-top:1px}
+  @media(min-width:900px){
+    .app{max-width:980px}.nav .in{max-width:980px}
+    .home{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.home>*{margin-top:0!important}
+    .home .acts,.home .alarm{grid-column:1/-1}
+    .section{max-width:980px}
+  }
+  .busy{background:#fff4e5;border:1px solid #fedf89;border-radius:14px;padding:10px 12px;font-size:13px;color:#7a2e0e;margin-bottom:10px}.busy span{display:inline-block;background:#fff;border-radius:99px;padding:2px 9px;margin:4px 4px 0 0;font-weight:700}.busy div{font-size:12px;margin-top:6px;opacity:.85}
+  .btn.addwin{background:var(--soft);color:var(--brand);margin-top:10px}
+  .days{display:flex;flex-direction:column;gap:8px}
+  .dayrow{background:var(--bg);border-radius:16px;padding:4px 12px;border:2px solid transparent}.dayrow.wkd{border-color:#fde68a}.dayrow.on{background:#fff;border-color:var(--brand);padding-bottom:10px}
+  .dr-h{display:flex!important;align-items:center;gap:10px;width:100%;background:none;padding:10px 0;text-align:left;font-size:15px;color:var(--ink)}.dr-h b{font-weight:800}
+  .dr-t{margin-left:auto;font-size:13px;font-weight:700;color:var(--muted)}.dayrow.on .dr-t{color:var(--brand);font-size:15px}
+  .sw{width:40px;height:24px;border-radius:99px;background:#d6d0e4;position:relative;flex:0 0 auto;transition:.15s}.sw i{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.15s}
+  .dayrow.on .sw{background:var(--brand)}.dayrow.on .sw i{left:19px}
+  .dual{position:relative;height:40px;margin:2px 4px 0}
+  .dual .trk s{position:absolute;top:0;bottom:0;background:#86efac;text-decoration:none}.dual .trk u{opacity:.95;z-index:1;top:2px!important;bottom:2px!important}
+  .dr-s .okk{color:#15803d}.dr-s b{font-weight:800}
+  .dr-t .fam{color:#15803d}.legend{background:#f0fdf4;border:1px solid #bbf7d0;color:#14532d;border-radius:12px;padding:9px 12px;font-size:13.5px;font-weight:700;margin-bottom:10px}.legend .okk{color:#15803d}
+  .dual .trk{z-index:1;position:absolute;left:14px;right:14px;top:15px;height:12px;border-radius:99px;background:#e9e2f6;overflow:hidden}.dual .trk u{position:absolute;top:0;bottom:0;background:var(--brand);border-radius:99px}.dual .trk em{position:absolute;top:0;bottom:0;background:#f59e0b;z-index:2;opacity:.85}
+  .dual input{z-index:3;position:absolute;left:0;top:0;width:100%;height:40px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;pointer-events:none;border:0;padding:0}
+  .dual input::-webkit-slider-runnable-track{background:transparent;border:0}
+  .dual input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid var(--brand);box-shadow:0 2px 8px rgba(60,20,120,.3);cursor:pointer}
+  .dual input::-moz-range-thumb{pointer-events:auto;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--brand);cursor:pointer}
+  .dual input::-moz-range-track{background:transparent}
+  .dr-s{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-weight:600;margin:0 6px}.dr-s .bz{color:#b45309}
+  .alert2{background:#fff;border:1px solid #fecdca;border-radius:22px;padding:14px 16px;margin-top:12px}
+  .alert2 b{color:#b42318}.alert2 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.alert2 .tags span{background:#fef3f2;color:#b42318;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700}
+  .sec{display:flex;align-items:baseline;justify-content:space-between;margin:24px 4px 10px}
+  .sec b{font-size:18px;font-weight:800;letter-spacing:-.02em}.sec span{font-size:13px;color:var(--muted);font-weight:600}
+  .dayh{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:16px 4px 8px}
+  .dayh.today{color:var(--brand)}
+  .row{display:flex;align-items:center;gap:14px;width:100%;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:8px;text-align:left;color:var(--ink)}
+  .row .tm{width:62px;flex:0 0 62px}.row .tm b{display:block;font-size:15px;font-weight:700}.row .tm span{font-size:12px;color:var(--muted)}
+  .row .bar{width:4px;align-self:stretch;border-radius:4px;background:var(--brand2)}
+  .row.mk .bar{background:#12b76a}.row.off{opacity:.5}.row.off .bar{background:#d0c8e0}
+  .row .md{flex:1;min-width:0}.row .md b{font-size:15.5px;font-weight:800;letter-spacing:.02em}.row .md span{display:block;font-size:12.5px;color:var(--muted)}
+  .row .cv{color:#c5bdd6}
+  .nav{border-top:1px solid var(--line);background:rgba(255,255,255,.92)}
+  .nav button{font-weight:600;font-size:11.5px}.nav button svg{width:23px;height:23px}
+  .big .ic svg{width:22px;height:22px}
+  .big{border:1px solid var(--line);background:#fff;border-radius:18px}
+  .btn{border-radius:16px;font-weight:700;letter-spacing:-.01em}
+  .sh-title{font-weight:800;letter-spacing:-.02em}
+  .sheet{border-radius:28px 28px 0 0}
+  .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:14px;padding:4px;margin:4px 0 12px}
+  .seg button{padding:10px;border-radius:11px;background:none;font-weight:700;font-size:14px;color:var(--muted)}.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .lens{display:flex;flex-wrap:wrap;gap:6px}
+  .big.red .ic{color:#d92d20}.big.blue .ic{color:var(--brand)}.big.amber .ic{color:#b54708}.big.gray .ic{color:#475467}
+  .empty{border-radius:22px}
+  .fade{animation:fd .35s ease both}@keyframes fd{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="app" id="app"><div class="loading"><div><span class="spin"></span></div></div></div>
+<div class="veil" id="veil" onclick="closeSheet()"></div>
+<div class="sheet" id="sheet"></div>
+
+<script>
+const TOKEN_KEY = 'btp_token_v1';
+let S = {tab: 'schedule', home: null, busy: false};
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const store = {get(){try{return localStorage.getItem(TOKEN_KEY)||''}catch(e){return ''}}, set(v){try{localStorage.setItem(TOKEN_KEY,v)}catch(e){}}, del(){try{localStorage.removeItem(TOKEN_KEY)}catch(e){}}};
+const API = 'https://script.google.com/macros/s/AKfycbx5ihe4xBK12iuzp5SgzNAbBZMHf1EhUeMfcdIUG798eRlmWzKuqdH4B0OMkhj20JTn/exec';
+async function run(fn, ...args) {   // same BT functions, called over HTTPS (page is hosted on GitHub so it opens instantly)
+  const r = await fetch(API, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify({api: 'bt', fn: fn, args: args}), redirect: 'follow'});
+  const j = await r.json();
+  if (j.error) throw new Error(j.error);
+  return j.r;
+}
+
+/* ---------- login ---------- */
+let L = {step: 'contact', contact: '', key: '', to: '', via: '', err: '', email: false};
+function showLogin() {
+  const c = L.step === 'contact';
+  $('app').innerHTML = '<div class="login"><div class="logo"><div class="mark">★</div>Precious Care ABA</div>' +
+    '<div class="box">' + (c
+      ? '<h1>Welcome 👋</h1><p>Enter your cell phone number to see your schedule.</p>' +
+        '<input id="contact" type="tel" inputmode="tel" placeholder="(201) 555-0123" autocomplete="tel" value="' + esc(L.contact) + '">' +
+        (L.err ? '<div class="err">' + esc(L.err) + '</div>' : '') +
+        '<button class="btn" id="go" onclick="sendCode()">Log in</button>'
+      : '') +
+    '</div><div style="text-align:center;opacity:.8;font-size:13px">You’ll stay logged in for 30 days.</div></div>';
+  const i = $(c ? 'contact' : 'code'); if (i) { i.focus(); i.addEventListener('keydown', e => { if (e.key === 'Enter') (c ? sendCode : verify)(); });
+    if (!c) i.addEventListener('input', () => { if (i.value.replace(/\D/g, '').length === 6) verify(); }); }
+}
+async function sendCode() {
+  L.contact = $('contact').value.trim(); if (!L.contact) return;
+  busyBtn('go', 'Logging in…');
+  try { const r = await run('btLogin', L.contact); if (!r.ok) { L.err = r.error; showLogin(); return; }
+    store.set(r.token); L = {step: 'contact', contact: '', err: ''}; load(); }
+  catch (e) { L.err = 'Something went wrong. Please try again.'; showLogin(); }
+}
+async function verify() {
+  const code = $('code').value.replace(/\D/g, ''); if (code.length !== 6 || S.busy) return;
+  S.busy = true; busyBtn('go', 'Checking…');
+  try { const r = await run('btVerify', L.key, code); S.busy = false;
+    if (!r.ok) { L.err = r.error; showLogin(); return; }
+    store.set(r.token); L = {step: 'contact', contact: '', err: ''}; load(); }
+  catch (e) { S.busy = false; L.err = 'Something went wrong. Please try again.'; showLogin(); }
+}
+function busyBtn(id, t) { const b = $(id); if (b) { b.disabled = true; b.innerHTML = '<span class="spin"></span> ' + t; } }
+
+/* ---------- home ---------- */
+/* Build 3.4: show the last saved schedule instantly, then refresh it in the background. */
+const HOME_KEY = 'btp_home_v1';
+function cachedHome() { try { const j = JSON.parse(localStorage.getItem(HOME_KEY) || 'null'); return j && Date.now() - j.t < 7 * 864e5 ? j.h : null; } catch (e) { return null; } }
+function saveHome(h) { try { localStorage.setItem(HOME_KEY, JSON.stringify({t: Date.now(), h: h})); } catch (e) {} }
+async function load(quiet) {
+  const t = store.get(); if (!t) return showLogin();
+  if (!S.home) { const c = cachedHome(); if (c) { S.home = c; render(); quiet = true; } }
+  if (!quiet && !S.home) $('app').innerHTML = '<div class="loading"><div><span class="spin"></span></div></div>';
+  try { const h = await run('btHome', t); if (h.loggedOut) { store.del(); try { localStorage.removeItem(HOME_KEY); } catch (e) {} return showLogin(); }
+    const keepSheet = !!($('sheet') && $('sheet').classList.contains('show')); S.home = h; saveHome(h); if (!keepSheet) render(); }
+  catch (e) { $('app').innerHTML = '<div class="section"><div class="err">We couldn’t load your schedule. Check your connection and try again.</div><button class="btn" onclick="load()">Try again</button></div>'; }
+}
+const isOff = x => x.cancelled || (x.request && x.request.type === 'Cancel');
+const IC = {
+  cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/></svg>',
+  calplus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M8 2.5v4M16 2.5v4M3 10h18M12 13v6M9 16h6"/></svg>',
+  up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>',
+  inbox: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13l3.5 7v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/></svg>',
+  user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>',
+  x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg>',
+  home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>',
+  repeat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>',
+  chev: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>'
+};
+const EMO = {'🤒': 'x', '🏠': 'home', '🕒': 'clock', '⏱️': 'clock', '➕': 'plus', '📆': 'repeat'};
+function greet() { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening'; }
+function weekStrip(h) {
+  const t = h.today || todayKey(), p = t.split('-').map(Number), d0 = new Date(p[0], p[1] - 1, p[2]); d0.setDate(d0.getDate() - (d0.getDay() + 6) % 7);
+  const wk = off => { let out = '', hrs = 0, left = 0;
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(d0); d.setDate(d0.getDate() + off * 7 + i);
+      const k = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+      const L = h.sessions.filter(x => x.dayKey === k && !isOff(x)); L.forEach(x => { hrs += x.hours; if (!x.ended) left++; });
+      out += '<button class="wd' + (k === t ? ' today' : '') + (!L.length ? ' off' : '') + '" onclick="jumpDay(\'' + k + '\')">' + (off ? '' : '<small>' + ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][i] + '</small>') + '<b>' + d.getDate() + '</b><i>' + L.slice(0, 3).map(() => '<span></span>').join('') + '</i></button>';
+    }
+    return {html: out, hrs: Math.round(hrs * 10) / 10, left: left}; };
+  const a = wk(0), b = wk(1);
+  return '<div class="wlbl"><span>This week</span><span><b>' + a.hrs + '</b> hrs · <b>' + a.left + '</b> left</span></div><div class="wstrip">' + a.html + '</div>' +
+    '<div class="wlbl"><span>Next week</span><span><b>' + b.hrs + '</b> hrs</span></div><div class="wstrip nx">' + b.html + '</div>' +
+    '<button class="four" onclick="openFour()">' + IC.cal + ' See my next 4 weeks</button>';
+}
+function openFour() { S.tab = 'four'; render(); window.scrollTo(0, 0); }
+function fourView(h) {
+  const t = h.today || todayKey(), p = t.split('-').map(Number), d0 = new Date(p[0], p[1] - 1, p[2]); d0.setDate(d0.getDate() - (d0.getDay() + 6) % 7);
+  const k_ = d => d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  let out = '<button class="btn ghost" style="color:var(--brand);margin:0 0 8px;text-align:left;width:auto;padding-left:2px" onclick="S.tab=\'schedule\';render();window.scrollTo(0,0)">← Back</button>', tot = 0;
+  for (let w = 0; w < 4; w++) {
+    let cells = '', hrs = 0, list = '';
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(d0); d.setDate(d0.getDate() + w * 7 + i); const k = k_(d);
+      const L = h.sessions.filter(x => x.dayKey === k && !isOff(x)), dh = L.reduce((a, x) => a + x.hours, 0); hrs += dh;
+      cells += '<div class="c' + (L.length ? ' on' : '') + (k === t ? ' t' : '') + '">' + ['M','T','W','T','F','S','S'][i] + '<b>' + d.getDate() + '</b><i>' + (dh ? Math.round(dh * 10) / 10 + 'h' : '&nbsp;') + '</i></div>';
+      h.sessions.filter(x => x.dayKey === k).forEach(x => { list += '<button class="row' + (isOff(x) || x.ended ? ' off' : x.makeup ? ' mk' : '') + '" onclick="openSession(\'' + esc(x.eventId) + '\')"><div class="bar"></div><div class="tm"><b>' + esc(x.day + ' ' + x.date) + '</b><span>' + esc(x.time) + (x.tz ? ' MT' : '') + '</span></div><div class="md"><b>' + esc(x.code) + '</b><span>' + x.hours + ' hrs' + (x.makeup ? ' · Make-up' : '') + '</span>' + status(x) + '</div><div class="cv">' + IC.chev + '</div></button>'; });
+    }
+    tot += hrs; const s = new Date(d0); s.setDate(d0.getDate() + w * 7); const e = new Date(s); e.setDate(s.getDate() + 6);
+    out += '<div class="wk4"><h4>' + (w === 0 ? 'This week' : w === 1 ? 'Next week' : (s.getMonth() + 1) + '/' + s.getDate() + ' – ' + (e.getMonth() + 1) + '/' + e.getDate()) + '<span>' + Math.round(hrs * 10) / 10 + ' hrs</span></h4><div class="g7">' + cells + '</div>' +
+      (list ? '<details style="margin-top:8px"><summary style="font-weight:700;font-size:13.5px;color:var(--brand,#6d28d9);cursor:pointer">Show sessions</summary>' + list + '</details>' : '<div class="muted" style="font-size:13px;margin-top:8px">No sessions scheduled yet</div>') + '</div>';
+  }
+  const back = out.slice(0, out.indexOf('</button>') + 9);
+  return back + '<div class="sec" style="margin-top:0"><b>Next 4 weeks</b><span>' + Math.round(tot * 10) / 10 + ' hrs</span></div>' + out.slice(back.length) + upd(h);
+}
+function jumpDay(k) { const el = document.getElementById('d-' + k); if (el) el.scrollIntoView({behavior: 'smooth', block: 'start'}); }
+function render() {
+  const h = S.home, ini = h.name.split(' ').map(x => x[0]).slice(0, 2).join('');
+  const brand = h.state === 'NM' ? 'Precious Care · Blue Hive' : 'Precious Care ABA';
+  let body = '';
+  if (S.tab === 'schedule') body = scheduleView(h);
+  else if (S.tab === 'four') body = fourView(h);
+  else if (S.tab === 'requests') body = requestsView(h);
+  else body = profileView(h);
+  const title = S.tab === 'schedule' ? esc(h.first) : S.tab === 'four' ? 'My next 4 weeks' : S.tab === 'requests' ? 'My requests' : 'My profile';
+  $('app').innerHTML =
+    '<div class="top"><div class="hdr"><div class="av">' + esc(ini) + '</div><div class="gt"><small>' + (S.tab === 'schedule' ? greet() + ',' : esc(brand)) + '</small><b>' + title + '</b></div><div class="br">' + esc(brand) + '</div></div>' +
+      (S.tab === 'schedule' ? weekStrip(h) : '') + '</div>' +
+    (S.tab === 'schedule' ? '<div class="home fade">' +
+      '<div class="acts"><button class="act" onclick="openSchedMu()"><div class="ai">' + IC.calplus + '</div><b>Add a session</b><small>Make-up or extra time with your client</small></button>' +
+      '<button class="act" onclick="openMore()"><div class="ai">' + IC.up + '</div><b>I want more hours</b><small>Tell us when you’re free</small></button></div>' +
+      unconvCard(h.stats) + bonusCard(h.bonus) + monthCard(h.stats) + '</div>' : '') +
+    '<div class="section' + (S.tab === 'schedule' ? '' : ' fade') + '"' + (S.tab === 'schedule' ? ' style="padding-top:0"' : ' style="margin-top:-10px"') + '>' + body + '</div>' +
+    '<div class="nav"><div class="in">' + navBtn('schedule', IC.cal, 'Schedule') + navBtn('requests', IC.inbox, 'Requests') + navBtn('profile', IC.user, 'Profile') + '</div></div>';
+}
+function navBtn(id, ic, t) { return '<button class="' + (S.tab === id || (id === 'schedule' && S.tab === 'four') ? 'on' : '') + '" onclick="S.tab=\'' + id + '\';render();window.scrollTo(0,0)">' + ic + t + '</button>'; }
+function relDay(x) { const t = S.home.today || todayKey(), tm = addDays(t, 1), y = addDays(t, -1); return x.dayKey === t ? 'Today' : x.dayKey === tm ? 'Tomorrow' : x.dayKey === y ? 'Yesterday' : x.day + ' ' + x.date; }
+function todayKey() { const d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+function addDays(k, n) { const p = k.split('-').map(Number), d = new Date(p[0], p[1] - 1, p[2] + n); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+function unconvCard(t) {
+  if (!t || !t.unconvN) return '';
+  return '<div class="alarm"><div class="t"><i>⚠️</i>' + t.unconvN + ' session' + (t.unconvN > 1 ? 's' : '') + ' NOT converted</div>' +
+    '<div class="m">You will NOT get paid for ' + (t.unconvN > 1 ? 'these' : 'this') + ' until ' + (t.unconvN > 1 ? 'they’re' : 'it’s') + ' converted in CentralReach. Convert ' + (t.unconvN > 1 ? 'them' : 'it') + ' today.</div>' +
+    '<div class="tags">' + t.unconv.map(u => '<span>' + esc(u.date) + (u.code ? ' · ' + esc(u.code) : '') + '</span>').join('') + (t.unconvN > t.unconv.length ? '<span>+' + (t.unconvN - t.unconv.length) + ' more</span>' : '') + '</div>' +
+    '<div class="f">As of ' + esc(t.asOf) + '.</div></div>';
+}
+function heldMsg(t) {   // Build 3.7: we don't over-text families
+  return /night/.test(t) ? 'We’ll text the family your times at 8am (no texts at night).'
+    : 'The family already got a make-up text from us, so your times go out by themselves in a day or so (we don’t want to over-text families).';
+}
+function bonusCard(b) {
+  if (!b) return '';
+  const pct = Math.min(100, Math.round(b.into / b.per * 100));
+  const left = Math.max(0, Math.round((b.per - b.into) * 10) / 10);
+  return '<div class="panel bonus2"><div class="ptitle"><span>💰 Make-up bonus · ' + esc(b.month) + '</span><span>No limit</span></div>' +
+    '<div class="bigbonus">$' + b.amount + ' BONUS<small>for every ' + b.per + ' make-up hours you do this month</small></div>' +
+    '<div class="pbar" style="height:12px;margin-top:14px"><i style="width:' + pct + '%"></i></div>' +
+    '<div class="pnote" style="font-size:14px;opacity:1"><b>' + b.into + ' of ' + b.per + ' hrs</b> · only <b style="color:#fcd34d">' + left + ' hrs</b> to your next $' + b.amount + '</div>' +
+    '<div class="mu2"><div><b>' + b.hours + ' hrs</b><span>✅ Converted · counts</span></div><div><b>' + (b.booked || 0) + ' hrs</b><span>📅 Scheduled · counts once converted</span></div></div>' +
+    '<div class="earned"><span>Earned so far in ' + esc(b.month) + '</span><b>$' + b.earned + '</b></div></div>';
+}
+function monthCard(t) {
+  if (!t) return '';
+  const ck = (ok, txt) => '<div class="ck2' + (ok ? ' ok' : '') + '"><i>' + (ok ? '✓' : '✕') + '</i>' + txt + '</div>';
+  const all = t.botm.noCancels && t.botm.converted !== false && t.botm.activeStart;
+  return '<div class="panel"><div class="botm-h"><div class="tro">🏆</div><div><b>WIN $250</b><span>BT of the Month · ' + esc(t.monthName) + '</span></div></div>' +
+    '<div class="foot" style="margin:2px 0 8px">' + (all ? '<b style="color:#067647">You’re in the running for ' + esc(t.monthName) + '!</b>' : 'Check all of these to be in the running for ' + esc(t.monthName) + '.') + '</div>' +
+    ck(t.botm.noCancels, 'No cancellations by you') + (t.botm.converted === null || t.botm.converted === undefined ? '' : ck(t.botm.converted, 'All sessions converted')) + ck(t.botm.activeStart, 'Working since the 1st') +
+    '<div class="kv"><div><b' + (t.c14 > 2 || t.c14Pct > 15 ? ' style="color:#b42318"' : '') + '>' + (t.c14 || 0) + '</b><span>your cancellations, last 2 weeks' + (t.c14 ? ' · ' + t.c14Pct + '%' : '') + '</span></div>' +
+    (t.payHours !== null && t.payHours !== undefined ? '<div><b>' + t.payHours + '</b><span>hrs converted · paid ' + esc(t.payday) + '</span></div>' : '<div><b>$250</b><span>BT of the Month prize</span></div>') + '</div>' +
+    (t.c14 > 2 || t.c14Pct > 15 ? '<div class="lateban red" style="margin:10px 0 0"><b>Heads up:</b> you’re over our limit (more than 2 cancellations or over 15% in 2 weeks). HR will be reaching out.</div>' : '') +
+    '<div class="policy"><b>Cancellation policy:</b> if you can’t make a session, cancel by <b>11 a.m. the day before</b>. Same-day cancellations hurt our families. More than 2 cancellations in 2 weeks, or over 15%, gets a call from HR.</div>' +
+    '<div class="foot">Family cancellations never count against you.' + (t.asOf ? ' As of ' + esc(t.asOf) + '.' : '') + '</div></div>';
+}
+function lateInfo(x) {   // policy: cancel by 11 a.m. the day before
+  const p = x.dayKey.split('-').map(Number), dl = new Date(p[0], p[1] - 1, p[2] - 1, 11, 0), now = new Date();
+  const st = new Date(p[0], p[1] - 1, p[2], Number(x.startHm.split(':')[0]), Number(x.startHm.split(':')[1]));
+  return {late: now > dl, sameDay: x.dayKey === (S.home.today || todayKey()), hrsLeft: Math.round((st - now) / 36e5)};
+}
+function policyBanner(x) {
+  const L = lateInfo(x), t = S.home.stats || {}, n = (t.c14 || 0) + 1;
+  let h = '';
+  if (L.late) h += '<div class="lateban red"><b>' + (L.sameDay ? 'Same-day cancellation.' : 'Late cancellation.') + '</b> Our policy is to cancel by 11 a.m. the day before. This one is ' + (L.hrsLeft > 0 ? L.hrsLeft + ' hours' : 'less than an hour') + ' before the session and it counts against you.</div>';
+  if (n > 2) h += '<div class="lateban amber">This would be your <b>' + n + (n === 3 ? 'rd' : 'th') + ' cancellation in 2 weeks</b>. More than 2 in 2 weeks, or over 15%, gets a call from HR.</div>';
+  else if (!L.late) h += '<div class="lateban amber">Thanks for cancelling early. Please remember: more than 2 cancellations in 2 weeks gets a call from HR.</div>';
+  return h;
+}
+function status(x) {
+  if (x.cancelled) return '<span class="chip gray">Cancelled</span>';
+  const r = x.request;
+  if (!r) return x.started && !x.ended ? '<span class="chip green">In session now</span>' : x.makeup ? '<span class="chip blue">Make-up</span>' : '';
+  if (r.type === 'Cancel') return r.status === 'Done' ? '<span class="chip red">Cancelled</span>' : '<span class="chip red">' + (r.who === 'Family' ? 'Family cancel sent' : 'Cancel sent') + '</span>';
+  if (r.type === 'Actual times') return '<span class="chip blue">Real times sent: ' + esc(r.newTime) + '</span>';
+  if (r.status === 'Approved' || r.status === 'Done') return '<span class="chip green">New time: ' + esc(r.newTime) + '</span>';
+  if (r.status === 'Can’t do') return '<span class="chip gray">Time change not possible</span>';
+  return '<span class="chip amber">' + (r.agreed ? 'New time sent: ' : 'Asked for: ') + esc(r.newTime) + '</span>';
+}
+function scheduleView(h) {
+  if (!h.sessions.length) return '<div class="sec"><b>Your schedule</b></div><div class="empty">No sessions on your schedule for the next 4 weeks.<br><br>If that’s wrong, please tell Scheduling.</div>' + upd(h);
+  const days = {}; h.sessions.forEach(x => (days[x.dayKey] = days[x.dayKey] || []).push(x));
+  const lim = addDays(S.home.today || todayKey(), 14), keys = Object.keys(days).sort().filter(k => k < lim), past = keys.filter(k => days[k].every(x => x.ended)), rest = keys.filter(k => past.indexOf(k) < 0);
+  const dayBlock = k => {
+    const L = days[k], x0 = L[0], rd = relDay(x0), isT = rd === 'Today';
+    return '<div id="d-' + k + '" style="scroll-margin-top:12px"><div class="dayh' + (isT ? ' today' : '') + '">' + esc(/^(Today|Tomorrow|Yesterday)$/.test(rd) ? rd + ' · ' + x0.day + ' ' + x0.date : x0.day + ' ' + x0.date) + '</div>' +
+      L.map(x => '<button class="row' + (isOff(x) || x.ended ? ' off' : x.makeup ? ' mk' : '') + '" onclick="openSession(\'' + esc(x.eventId) + '\')"><div class="bar"></div><div class="tm"><b>' + esc(x.time.split('–')[0]) + '</b><span>' + esc(x.time.split('–')[1]) + (x.tz ? ' MT' : '') + '</span></div>' +
+        '<div class="md"><b>' + esc(x.code) + '</b><span>' + x.hours + ' hrs' + (x.makeup ? ' · Make-up' : '') + (x.ended ? ' · done' : '') + '</span>' + status(x) + '</div><div class="cv">' + IC.chev + '</div></button>').join('') + '</div>';
+  };
+  const wkOf = k => { const p = k.split('-').map(Number), d = new Date(p[0], p[1] - 1, p[2]); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d.getTime(); };
+  const thisWk = wkOf(S.home.today || todayKey());
+  let lastWk = null, out = '';
+  rest.forEach(k => { const w = wkOf(k); if (w !== lastWk) { lastWk = w; const n = Math.round((w - thisWk) / 6048e5);
+    const hrs = Math.round(rest.filter(j => wkOf(j) === w).reduce((a, j) => a + days[j].filter(x => !isOff(x) && !x.ended).reduce((s, x) => s + x.hours, 0), 0) * 10) / 10;
+    out += '<div class="sec"><b>' + (n <= 0 ? 'This week' : n === 1 ? 'Next week' : 'Later') + '</b><span>' + hrs + ' hrs' + (n <= 0 ? ' left' : '') + '</span></div>'; }
+    out += dayBlock(k); });
+  out += '<button class="btn ghost" style="color:var(--brand);margin-top:12px" onclick="openFour()">See all 4 weeks →</button>';
+  return out + (past.length ? '<details class="earlier" style="margin-top:14px"><summary>Past 2 weeks · fix times on a past session</summary>' + past.slice().reverse().map(dayBlock).join('') + '</details>' : '') + upd(h);
+}
+function upd(h) { return '<div class="updated">' + (h.updated ? 'Schedule updated ' + esc(h.updated) : 'Schedule not uploaded yet') + ' · <a href="#" onclick="load(true);return false" style="color:var(--brand)">Refresh</a></div>'; }
+function reqLabel(r) {
+  if (r.type === 'Cancel') return r.who === 'Family' ? 'Family cancelled' : 'I can’t make it';
+  if (r.type === 'Change') return (r.agreed ? 'New time (agreed with family) → ' : 'Asked to change time → ') + r.newTime;
+  if (r.type === 'Actual times') return 'Real times: ' + r.newTime;
+  if (r.type === 'Make-up') return 'Make-up added';
+  if (r.type === 'Permanent') return 'Permanent schedule change';
+  return r.type;
+}
+function requestsView(h) {
+  if (!h.requests.length) return '<div class="empty" style="margin-top:62px">Nothing yet. When you cancel, change a time or add a make-up, it shows up here.</div>';
+  return '<div style="height:62px"></div>' + h.requests.map(r => {
+    const st = r.status === 'New' ? '<span class="chip amber">Sent to Scheduling</span>' : r.status === 'Done' ? '<span class="chip green">Done</span>' : r.status === 'Approved' ? '<span class="chip green">Approved</span>' : '<span class="chip red">Not possible</span>';
+    return '<div class="req"><div class="t"><div><div class="k">' + esc(r.code) + ' · ' + esc(r.date) + ' ' + esc(r.time) + '</div><div class="meta">' + esc(reqLabel(r)) + (r.reason ? ' · ' + esc(r.reason) : '') + '</div></div>' + st + '</div>' +
+      (r.note ? '<div class="note">“' + esc(r.note) + '”</div>' : '') + (r.schedNote ? '<div class="note"><b>Scheduling:</b> ' + esc(r.schedNote) + '</div>' : '') +
+      '<div class="meta" style="margin-top:6px">Sent ' + esc(r.submitted) + '</div></div>';
+  }).join('');
+}
+function profileView(h) {
+  return '<div style="height:62px"></div><div class="profile"><div class="code" style="font-size:20px">' + esc(h.name) + '</div><div class="meta">BT · ' + (h.state === 'NM' ? 'New Mexico' : 'New Jersey') + '</div>' +
+    '<div class="tip" style="margin-top:16px"><b>Tip:</b> add this page to your home screen so it opens like an app. iPhone: tap Share → “Add to Home Screen”. Android: tap ⋮ → “Add to Home screen”.</div>' +
+    '<div class="tip">You stay logged in for 30 days. Clients show as codes only, to keep their information private.</div>' +
+    '<button class="btn" style="background:#eef1f5;color:var(--ink)" onclick="logout()">Log out</button></div>';
+}
+async function logout() { const t = store.get(); store.del(); S.home = null; try { localStorage.removeItem(HOME_KEY); } catch (e) {} try { await run('btLogout', t); } catch (e) {} showLogin(); }
+
+/* ---------- sheets ---------- */
+const ACTUAL_REASONS = ['Family asked', 'Child sick or tired', 'Family was late / not home', 'I was running late', 'Other'];
+let F = {};
+function openSheet() { drawSheet(); $('veil').classList.add('show'); $('sheet').classList.add('show'); }
+function closeSheet() { $('veil').classList.remove('show'); $('sheet').classList.remove('show'); }
+function openSession(id) {
+  const x = S.home.sessions.find(s => s.eventId === id); if (!x) return;
+  F = {mode: 'session', x: x, step: 'menu', who: '', reason: '', note: '', ns: x.startHm, ne: x.endHm, agreed: null, err: ''};
+  openSheet();
+}
+function openMakeup() {
+  F = {mode: 'makeup', step: 'makeup', code: S.home.clients.length === 1 ? S.home.clients[0] : '', date: '', ns: '15:00', ne: '17:00', note: '', err: ''};
+  openSheet();
+}
+function openSchedMu() {
+  const cl = S.home.clients || [];
+  F = {mode: 'smu', step: 'smu', kind: 'send', code: cl.length === 1 ? cl[0] : '', len: 0, offers: [], oDay: addDays(S.home.today || todayKey(), 1), date: '', ns: '15:00', ne: '17:00', note: '', err: ''};
+  if (F.code) F.len = typLen(F.code);
+  openSheet();
+}
+function typLen(code) {
+  const L = S.home.sessions.filter(x => x.code === code).map(x => Math.round(x.hours * 4) * 15).sort((a, b) => a - b);
+  return L.length ? L[Math.floor(L.length / 2)] : 120;
+}
+function smuPick(code) { F.code = code; F.len = typLen(code); F.offers = []; keepScroll(); }
+function openMore() { F = {mode: 'more', step: 'more', days: [], note: '', err: ''}; openSheet(); }
+function togDay(d) { const i = F.days.indexOf(d); if (i >= 0) F.days.splice(i, 1); else F.days.push(d); drawSheet(); }
+function openPermanent() { F = {mode: 'permanent', step: 'permanent', code: S.home.clients.length === 1 ? S.home.clients[0] : '', note: '', err: ''}; openSheet(); }
+function drawSheet() {
+  let head = '<div class="grab"></div>', b = '';
+  if (F.mode === 'session') {
+    const x = F.x;
+    head += '<div class="sh-title">' + esc(x.code) + ' · ' + esc(relDay(x)) + '</div><div class="sh-sub">' + esc(x.time) + (x.tz ? ' MT' : '') + ' · ' + x.hours + ' hrs' + (x.makeup ? ' · Make-up' : '') + '</div>';
+    if (F.step === 'menu') {
+      if (x.cancelled) b = '<div class="tip">This session is cancelled.</div>';
+      else if (x.request) b = '<div class="tip">You already sent something for this session: <b>' + esc(reqLabel(x.request)) + '</b>. Scheduling has it.</div>';
+      else if (x.ended) b = big('blue', '⏱️', 'Fix the times', 'The real start/end were different — we’ll revise CentralReach', "F.step='actual';drawSheet()") +
+        big('amber', '🏠', 'The family cancelled', 'It didn’t happen because of the family', "F.who='Family';F.step='reason';drawSheet()");
+      else if (x.started) b = big('blue', '⏱️', 'Ending early / started late', 'Tell us the real times', "F.step='actual';drawSheet()") +
+        big('blue', '➕', 'Staying longer', 'The family agreed to extra time', "F.agreed=true;F.step='change';drawSheet()") +
+        big('amber', '🏠', 'The family cancelled', 'Tell us the family cancelled', "F.who='Family';F.step='reason';drawSheet()");
+      else b = big('red', '🤒', 'I can’t make it', 'Cancel this session', "F.who='BT';F.step='reason';drawSheet()") +
+        big('amber', '🏠', 'The family cancelled', 'Tell us the family cancelled', "F.who='Family';F.step='reason';drawSheet()") +
+        big('blue', '🕒', 'Change the time', 'Start earlier, later, or stay longer', "F.step='change';drawSheet()");
+      b += '<button class="btn ghost" onclick="closeSheet()">Close</button>';
+    } else if (F.step === 'reason') {
+      b = back() + (F.who === 'BT' ? policyBanner(F.x) : '') + '<label class="l">' + (F.who === 'BT' ? 'Why can’t you make it?' : 'Why did the family cancel?') + '</label>' + pills(S.home.reasons[F.who] || []) + noteBox('Anything else? (optional)', 'Add a short note') +
+        (F.who === 'Family' ? '<div class="warn">⚠️ Heads up: Scheduling confirms every family cancellation with the parent.</div>' : '') + errBox() +
+        '<button class="btn" ' + (F.reason ? '' : 'disabled') + ' onclick="F.step=\'offer\';F.err=\'\';drawSheet()">Next: pick make-up times ›</button>';
+    } else if (F.step === 'offer') {
+      b = '<button class="back" onclick="F.step=\'reason\';drawSheet()">‹ Back</button>' +
+        '<label class="l">When are you free to make it up?</label>' + (F.who === 'Family' ? '<div class="tip" style="margin-top:0">Even when the family cancels, we want the hours made up. Tell us when you’re free and we’ll text the family.</div>' : '') +
+        winPicker(14, F.x.code) + errBox() +
+        '<button class="btn red" id="send" ' + (F.offers.length ? '' : 'disabled') + ' onclick="F.noMakeup=false;submit(\'cancel\')">' + (F.who === 'Family' ? 'Send ' : 'Cancel session & text ') + 'times to the family' + '</button>' +
+        '<button class="btn ghost nomu" onclick="F.step=\'nomu\';F.err=\'\';drawSheet()">I can’t do any make-ups</button>';
+    } else if (F.step === 'nomu') {
+      b = '<button class="back" onclick="F.step=\'offer\';drawSheet()">‹ Back</button>' +
+        '<label class="l">No make-up?</label>' +
+        (F.who === 'Family' ? '<div class="warn">Scheduling will reach out to the family about a make-up with another time or BT.</div>' : '<div class="warn">The family will be told Scheduling will reach out about a make-up. Scheduling will try to find another time or another BT.</div>') + errBox() +
+        '<button class="btn red" id="send" onclick="F.noMakeup=true;F.offers=[];submit(\'cancel\')">' + (F.who === 'Family' ? 'Send without make-up times' : 'Cancel without a make-up') + '</button>' +
+        '<button class="btn ghost" onclick="F.step=\'offer\';drawSheet()">Go back and pick times</button>';
+    } else if (F.step === 'change') {
+      if (F.agreed === null) b = back() + '<label class="l">Did the family already agree?</label>' +
+        big('blue', '🤝', 'Yes, we agreed on it', 'Scheduling just updates CentralReach', "F.agreed=true;drawSheet()") +
+        big('amber', '❓', 'No, I’m asking', 'Scheduling checks first and lets you know', "F.agreed=false;drawSheet()");
+      else b = '<button class="back" onclick="' + (x.started ? "F.step='menu';F.agreed=null" : "F.agreed=null") + ';drawSheet()">‹ Back</button>' +
+        times('New start', 'New end') + noteBox('Note for Scheduling (optional)', F.agreed ? 'e.g. Mom asked to start at 5' : 'e.g. Can we start later on Thursdays?') +
+        '<div class="tip" style="margin-top:12px">' + (F.agreed ? 'Scheduling will update CentralReach to the new time.' : 'This is a request. Keep the current time until Scheduling approves it. You’ll get a text.') + '</div>' + errBox() +
+        '<button class="btn" id="send" onclick="submit(\'change\')">' + (F.agreed ? 'Send new time' : 'Send request') + '</button>';
+    } else if (F.step === 'actual') {
+      b = back() + times('Real start', 'Real end') + '<label class="l" style="margin-top:12px">Why?</label>' + pills(ACTUAL_REASONS) + noteBox('Anything else? (optional)', 'Add a short note') + errBox() +
+        '<button class="btn" id="send" ' + (F.reason ? '' : 'disabled') + ' onclick="submit(\'actual\')">Send real times</button>';
+    }
+  } else if (F.mode === 'makeup') {
+    const t = S.home.today || todayKey();
+    head += '<div class="sh-title">Log a make-up</div><div class="sh-sub">A make-up you and the family agreed on.</div>';
+    b = clientPick() + '<label class="l" style="margin-top:12px">Date</label><input type="date" min="' + t + '" max="' + addDays(t, 45) + '" value="' + esc(F.date) + '" onchange="F.date=this.value">' +
+      '<div style="height:12px"></div>' + times('Start', 'End') + noteBox('Note (optional)', 'e.g. Saturday at the home') + errBox() +
+      '<button class="btn" id="send" onclick="submit(\'makeup\')">Add make-up</button><button class="btn ghost" onclick="closeSheet()">Cancel</button>';
+  } else if (F.mode === 'smu') {
+    head += '<div class="sh-title">Add a session</div><div class="sh-sub">Pick times you can do. We text them to the family and book the one they choose.</div>';
+    b = '<label class="l">What kind</label><div class="seg" style="margin-bottom:6px"><button class="' + (!F.extra ? 'on' : '') + '" onclick="F.extra=false;drawSheet()">Make-up</button><button class="' + (F.extra ? 'on' : '') + '" onclick="F.extra=true;drawSheet()">Extra session</button></div><div class="seg"><button class="' + (F.kind === 'send' ? 'on' : '') + '" onclick="F.kind=\'send\';F.err=\'\';drawSheet()">Send times to family</button><button class="' + (F.kind === 'agreed' ? 'on' : '') + '" onclick="F.kind=\'agreed\';F.err=\'\';drawSheet()">Already agreed</button></div>';
+    const cl = S.home.clients || [];
+    const pick = '<label class="l">Client</label><div class="pills">' + cl.map(c => '<button class="pill' + (F.code === c ? ' on' : '') + '" onclick="smuPick(\'' + c + '\')">' + esc(c) + '</button>').join('') + '</div>';
+    if (F.kind === 'agreed') {
+      const t = S.home.today || todayKey();
+      b += pick + '<label class="l">Date</label><input type="date" min="' + t + '" max="' + addDays(t, 45) + '" value="' + esc(F.date) + '" onchange="F.date=this.value">' +
+        '<div style="height:12px"></div>' + times('Start', 'End') + noteBox('Note (optional)', 'e.g. Saturday at the home') + errBox() +
+        '<button class="btn" id="send" onclick="submit(\'makeup\')">Send to Scheduling</button>';
+    } else {
+      b += pick;
+      if (F.code) {
+        b += winPicker(14, F.code) + errBox() +
+          '<button class="btn" id="send" ' + (F.offers.length ? '' : 'disabled') + ' onclick="submit(\'muoffer\')">Text times to the family</button>';
+      } else b += errBox();
+    }
+    b += '<button class="btn ghost" onclick="closeSheet()">Cancel</button>';
+  } else if (F.mode === 'more') {
+    head += '<div class="sh-title">I want more hours</div><div class="sh-sub">Tell us when you’re free. Scheduling and Staffing will look for a case for you.</div>';
+    b = '<label class="l">Days you’re free</label><div class="pills">' + ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d => '<button class="pill' + (F.days.indexOf(d) >= 0 ? ' on' : '') + '" onclick="togDay(\'' + d + '\')">' + d + '</button>').join('') + '</div>' +
+      noteBox('What times? Any area? (optional)', 'e.g. after 3pm, Jersey City or Bayonne') + errBox() +
+      '<button class="btn" id="send" ' + (F.days.length ? '' : 'disabled') + ' onclick="submit(\'morehours\')">Send</button><button class="btn ghost" onclick="closeSheet()">Cancel</button>';
+  } else if (F.mode === 'permanent') {
+    head += '<div class="sh-title">Request a schedule change</div><div class="sh-sub">For a change that should stay every week. Scheduling has to approve it.</div>';
+    b = clientPick() + '<label class="l" style="margin-top:12px">New days and times</label><textarea rows="4" placeholder="e.g. Mon and Tue 9:30–3:30, Wed 2–6. Starting 1/5." oninput="F.note=this.value">' + esc(F.note) + '</textarea>' +
+      '<div class="tip" style="margin-top:12px">Scheduling has to approve permanent changes. You’ll get a text with the answer.</div>' + errBox() +
+      '<button class="btn" id="send" onclick="submit(\'permanent\')">Send to Scheduling</button><button class="btn ghost" onclick="closeSheet()">Cancel</button>';
+  }
+  if (F.step === 'done') b = '<div class="done"><div class="ok">✓</div><div class="sh-title">Sent!</div><div class="sh-sub" style="margin:4px 0 0">' + esc(F.doneMsg) + '</div>' +
+    (F.doneList.length ? '<div class="list">' + F.doneList.map(t => '<div>' + t + '</div>').join('') + '</div>' : '') + '<button class="btn" onclick="closeSheet()">Done</button></div>';
+  $('sheet').innerHTML = (F.step === 'done' ? '<div class="grab"></div>' : head) + b;
+}
+function hmMin(h) { const q = String(h || '').split(':').map(Number); return q.length > 1 ? q[0] * 60 + q[1] : 0; }
+function durTxt(m) { if (!m) return 'the same length'; const h = Math.floor(m / 60), r = m % 60; return (h ? h + (h === 1 ? ' hour' : ' hours') : '') + (r ? (h ? ' ' : '') + r + ' min' : ''); }
+function minHm(m) { return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + m % 60).slice(-2); }
+function m12(m) { const h = Math.floor(m / 60), mm = m % 60; return ((h + 11) % 12 + 1) + (mm ? ':' + ('0' + mm).slice(-2) : ''); }
+function rng12(a, b) { const pa = a >= 720 ? 'pm' : 'am', pb = b >= 720 ? 'pm' : 'am'; return m12(a) + (pa === pb ? '' : pa) + '–' + m12(b) + pb; }
+function dayName(k) { const p = k.split('-').map(Number), d = new Date(p[0], p[1] - 1, p[2]); return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()] + ' ' + (d.getMonth() + 1) + '/' + d.getDate(); }
+function keepScroll() { const s = $('sheet').scrollTop; drawSheet(); $('sheet').scrollTop = s; }
+function addOffer(d, st, en) { const i = F.offers.findIndex(o => o.date === d && o.start === st); if (i >= 0) F.offers.splice(i, 1); else { if (F.offers.length >= 5) { F.err = 'You can offer up to 5 times.'; return keepScroll(); } F.offers.push({date: d, start: st, end: en}); F.offers.sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start)); } F.err = ''; keepScroll(); }
+/* Build 2.6: one row per day — flip it on, slide when you're free. Up to 5 days. */
+const SL0 = 7 * 60, SL1 = 21 * 60;
+function famDay(code, k) { const A = (S.home.avail || {})[code]; return A && A.days ? A.days[k] : null; }   // [[start,end] minutes] or null = unknown
+function winPicker(nDays, code) {
+  const base = S.home.today || todayKey(); F.offers = F.offers || []; F.wcode = code;
+  const A = (S.home.avail || {})[code];
+  let rows = '';
+  for (let i = 1; i <= nDays; i++) {
+    const k = addDays(base, i), p = k.split('-').map(Number), d = new Date(p[0], p[1] - 1, p[2]), wk = d.getDay() % 6 === 0;
+    const w = F.offers.find(o => o.date === k), busy = S.home.sessions.filter(x => x.dayKey === k && !isOff(x)), ok = famDay(code, k);
+    const pct = m => ((Math.min(SL1, Math.max(SL0, m)) - SL0) / (SL1 - SL0) * 100).toFixed(2) + '%';
+    const best = A ? (A.mode === 'family' ? !!(ok && ok.length) : !!(A.school && ok && ok.length && ok[0][0] <= 480)) : wk;   // ⭐ = best day for this family
+    rows += '<div class="dayrow' + (w ? ' on' : '') + (best ? ' wkd' : '') + '"><button class="dr-h" onclick="togWin(\'' + k + '\')"><span class="sw"><i></i></span><b>' + (best ? '⭐ ' : '') + ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()] + ' ' + (d.getMonth() + 1) + '/' + d.getDate() + '</b>' +
+      '<span class="dr-t" id="wl-' + k + '">' + (w ? 'Free ' + rng12(hmMin(w.start), hmMin(w.end)) : ok && ok.length && !(ok.length === 1 && ok[0][0] <= SL0 && ok[0][1] >= SL1) ? '<span class="fam">Best: ' + ok.map(s => rng12(s[0], s[1])).join(', ') + '</span>' : busy.length ? 'Busy ' + busy.map(x => x.time).join(', ') : '') + '</span></button>';
+    if (w) {
+      const a = hmMin(w.start), z = hmMin(w.end);
+      rows += '<div class="dual"><div class="trk">' + (ok || []).map(s => '<s style="left:' + pct(s[0]) + ';width:calc(' + pct(s[1]) + ' - ' + pct(s[0]) + ')"></s>').join('') + busy.map(x => '<em style="left:' + pct(hmMin(x.startHm)) + ';width:calc(' + pct(hmMin(x.endHm)) + ' - ' + pct(hmMin(x.startHm)) + ')"></em>').join('') +
+        '<u id="wf-' + k + '" style="left:' + pct(a) + ';width:calc(' + pct(z) + ' - ' + pct(a) + ')"></u></div>' +
+        '<input type="range" min="' + SL0 + '" max="' + SL1 + '" step="30" value="' + a + '" oninput="slideWin(\'' + k + '\',0,this)">' +
+        '<input type="range" min="' + SL0 + '" max="' + SL1 + '" step="30" value="' + z + '" oninput="slideWin(\'' + k + '\',1,this)"></div>' +
+        '<div class="dr-s"><span>7am</span><span><b class="okk">green</b> = best time · <b class="bz">orange</b> = booked</span><span>9pm</span></div>';
+    }
+    rows += '</div>';
+  }
+  const note = '<div class="legend">⭐ = best days for this family &nbsp;·&nbsp; <b class="okk">green</b> = best times</div>';
+  return note + '<div class="step">Turn on the days you can do, then slide to when you’re free (' + F.offers.length + ' of 5)</div><div class="days">' + rows + '</div>' +
+    '<div class="tip">The family gets easy choices and just replies with a number. More hours = closer to your $250.</div>';
+}
+function togWin(k) {
+  const i = F.offers.findIndex(o => o.date === k);
+  if (i >= 0) F.offers.splice(i, 1);
+  else { if (F.offers.length >= 5) { F.err = 'You can pick up to 5 days. Turn one off first.'; return keepScroll(); }
+    const ok = famDay(F.wcode, k); let st = '09:00', en = '17:00';
+    if (ok && ok.length) { const big = ok.slice().sort((a, b) => (b[1] - b[0]) - (a[1] - a[0]))[0]; st = minHm(Math.max(SL0, big[0])); en = minHm(Math.min(SL1, big[1])); }
+    F.offers.push({date: k, start: st, end: en}); F.offers.sort((a, b) => a.date.localeCompare(b.date)); }
+  F.err = ''; keepScroll();
+}
+function slideWin(k, which, el) {
+  const w = F.offers.find(o => o.date === k); if (!w) return;
+  let a = hmMin(w.start), z = hmMin(w.end), v = Number(el.value);
+  if (which === 0) { a = Math.min(v, z - 60); el.value = a; } else { z = Math.max(v, a + 60); el.value = z; }
+  w.start = minHm(a); w.end = minHm(z);
+  const pct = m => ((m - SL0) / (SL1 - SL0) * 100).toFixed(2) + '%', f = $('wf-' + k), l = $('wl-' + k);
+  if (f) { f.style.left = pct(a); f.style.width = 'calc(' + pct(z) + ' - ' + pct(a) + ')'; }
+  if (l) l.textContent = 'Free ' + rng12(a, z);
+}
+function delOffer(i) { F.offers.splice(i, 1); keepScroll(); }
+function toggleOffer(v) { const i = F.offers.indexOf(v); if (i >= 0) F.offers.splice(i, 1); else F.offers.push(v); const s = $('sheet').scrollTop; drawSheet(); $('sheet').scrollTop = s; }
+function back() { return '<button class="back" onclick="F.step=\'menu\';F.reason=\'\';F.agreed=null;F.err=\'\';drawSheet()">‹ Back</button>'; }
+function pills(list) { return '<div class="pills">' + list.map(r => '<button class="pill' + (F.reason === r ? ' on' : '') + '" onclick="F.reason=this.dataset.r;drawSheet()" data-r="' + esc(r) + '">' + esc(r) + '</button>').join('') + '</div>'; }
+function noteBox(l, ph) { return '<label class="l">' + l + '</label><textarea rows="2" placeholder="' + esc(ph) + '" oninput="F.note=this.value">' + esc(F.note) + '</textarea>'; }
+function errBox() { return F.err ? '<div class="err">' + esc(F.err) + '</div>' : ''; }
+function times(a, b) { return '<div class="row2"><div><label class="l">' + a + '</label>' + timeSel('ns', F.ns) + '</div><div><label class="l">' + b + '</label>' + timeSel('ne', F.ne) + '</div></div>'; }
+function clientPick() {
+  const L = S.home.clients || [];
+  if (!L.length) return '<div class="tip">No clients on your schedule yet.</div>';
+  return '<label class="l">Client</label><div class="pills">' + L.map(c => '<button class="pill' + (F.code === c ? ' on' : '') + '" onclick="F.code=\'' + esc(c) + '\';drawSheet()">' + esc(c) + '</button>').join('') + '</div>';
+}
+function big(cls, ic, t, s, on) { ic = IC[EMO[ic]] || ic; return '<button class="big ' + cls + '" onclick="' + on + '"><div class="ic">' + ic + '</div><div>' + t + '<small>' + s + '</small></div></button>'; }
+function timeSel(id, val) {
+  let o = ''; for (let m = 6 * 60; m <= 22 * 60; m += 15) { const v = ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + m % 60).slice(-2); o += '<option value="' + v + '"' + (v === val ? ' selected' : '') + '>' + t12(v) + '</option>'; }
+  return '<select onchange="F.' + id + '=this.value">' + o + '</select>';
+}
+function t12(v) { const p = v.split(':').map(Number), h = (p[0] + 11) % 12 + 1; return h + ':' + ('0' + p[1]).slice(-2) + (p[0] >= 12 ? ' pm' : ' am'); }
+async function submit(type) {
+  if (S.busy) return;
+  F.err = '';
+  const x = F.x || {};
+  if ((type === 'change' || type === 'actual' || type === 'makeup') && F.ne <= F.ns) { F.err = 'The end time has to be after the start time.'; return drawSheet(); }
+  if ((type === 'change' || type === 'actual') && F.ns === x.startHm && F.ne === x.endHm) { F.err = 'Pick a different start or end time.'; return drawSheet(); }
+  if ((type === 'makeup' || type === 'permanent' || type === 'muoffer') && !F.code) { F.err = 'Pick the client.'; return drawSheet(); }
+  if (type === 'makeup' && !F.date) { F.err = 'Pick the date.'; return drawSheet(); }
+  if (type === 'muoffer' && !(F.offers || []).length) { F.err = 'Pick at least one time.'; return drawSheet(); }
+  if (type === 'morehours' && !(F.days || []).length) { F.err = 'Pick the days you’re free.'; return drawSheet(); }
+  if (type === 'permanent' && String(F.note || '').trim().length < 5) { F.err = 'Write the new days and times.'; return drawSheet(); }
+  if (type === 'cancel' && F.who === 'BT' && !F.noMakeup && !(F.offers || []).length) { F.err = 'Pick at least one make-up time.'; return drawSheet(); }
+  const p = {type: type, eventId: x.eventId, who: F.who, reason: F.reason, note: F.note, newStart: F.ns, newEnd: F.ne, agreed: !!F.agreed, code: F.code, date: F.date, offers: F.offers || [], noMakeup: !!F.noMakeup, split: false, win: true, days: F.days || [], len: F.len || 0, extra: !!F.extra};
+  S.busy = true; busyBtn('send', 'Sending…');
+  try {
+    const r = await run('btSubmit', store.get(), p); S.busy = false;
+    if (r.loggedOut) { store.del(); closeSheet(); return showLogin(); }
+    if (!r.ok) { F.err = r.error; return drawSheet(); }
+    if (r.home) { S.home = r.home; saveHome(r.home); } render();
+    F.doneList = [];
+    F.doneMsg = type === 'makeup' ? 'Your make-up is on the list. Scheduling will add it to CentralReach.'
+      : type === 'permanent' ? 'Scheduling will review it. You’ll get a text with the answer.'
+      : type === 'muoffer' ? (r.parent && /^Held/.test(r.parent) ? heldMsg(r.parent) : r.parent && /^Skipped/.test(r.parent) ? 'This family said no to make-ups this week, so we didn’t text them again.' : r.parent && /sent|texted/i.test(r.parent) ? 'We texted the family your times. When they pick one it’s booked and you get a text. If they ask for another time, you’ll get their text: just reply.' : 'We couldn’t text the family (no phone on the Clients tab). Scheduling will reach out.')
+      : type === 'morehours' ? 'Got it! Scheduling and Staffing will reach out when they have hours for you.'
+      : type === 'actual' ? 'Thanks! Scheduling will update CentralReach with the real times.'
+      : type === 'change' ? (F.agreed ? 'Scheduling will update CentralReach to the new time.' : 'Scheduling got your request. You’ll get a text when they answer.')
+      : F.who === 'BT' ? (F.noMakeup ? 'Your session is cancelled. Scheduling will reach out to the family.' : 'Your session is cancelled. When the family picks a time it’s booked automatically and you get a text. If they ask for a different time, you’ll get their text: just reply to it.') : 'Thanks for letting us know. Scheduling will confirm with the parent.';
+    if (type === 'cancel' && F.who === 'BT') {
+      F.doneList.push(r.parent && /Held/.test(r.parent) ? '✅ The family was told about the cancel · ⏳ ' + heldMsg(r.parent)
+        : r.parent && /Skipped/.test(r.parent) ? '✅ The family was told about the cancel (they said no to make-ups this week)'
+        : r.parent && /sent|texted/i.test(r.parent) ? '✅ The family was texted your make-up times' : '⚠️ We couldn’t text the family. Scheduling will call them.');
+      F.doneList.push(r.bcba && /sent|emailed/i.test(r.bcba) ? '✅ Your BCBA was emailed' : '📋 Your BCBA will see it through Scheduling');
+    }
+    F.doneList.push('✅ Scheduling sees it in the portal');
+    F.step = 'done'; drawSheet();
+  } catch (e) { S.busy = false; F.err = 'Something went wrong. Please try again.'; drawSheet(); }
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && S.home) load(true); });
+load();
+</script>
+</body>
+</html>
